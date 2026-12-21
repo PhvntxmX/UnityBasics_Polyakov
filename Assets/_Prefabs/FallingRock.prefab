@@ -222,4 +222,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FallingRock
   fallDelay: 0.2
-  resetDelay: 5
+  resetDelay: 8
+  damage: 3

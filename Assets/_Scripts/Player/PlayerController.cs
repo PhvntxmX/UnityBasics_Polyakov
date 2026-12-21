@@ -14,6 +14,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float jumpCutMultiplier = 0.5f;
 
     private Rigidbody rb;
+    private StarUpgrade starUpgrade;
 
     private float horizontalInput;
     private float coyoteCounter;
@@ -25,6 +26,8 @@ public class PlayerController : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody>();
+        starUpgrade = GetComponent<StarUpgrade>();
+        Cursor.visible = false;
     }
 
     void Update()
@@ -63,6 +66,11 @@ public class PlayerController : MonoBehaviour
         else
         {
             coyoteCounter -= Time.deltaTime;
+        }
+
+        if (Input.GetKeyDown(KeyCode.H))
+        {
+            starUpgrade.RestoreHealthWithStars();
         }
     }
 

@@ -30,6 +30,7 @@ public class PauseManager : MonoBehaviour
     public void Pause()
     {
         isPaused = true;
+        Cursor.visible = true;
         pausePanel.SetActive(true);
         Time.timeScale = 0f;
     }
@@ -37,6 +38,7 @@ public class PauseManager : MonoBehaviour
     public void Resume()
     {
         isPaused = false;
+        Cursor.visible = false;
         pausePanel.SetActive(false);
         Time.timeScale = 1f;
     }

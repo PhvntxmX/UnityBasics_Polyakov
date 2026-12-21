@@ -7,35 +7,61 @@ public class RespawnManager : MonoBehaviour
     [SerializeField] private float respawnDelay = 1.5f;
 
     private Rigidbody rb;
-    private PlayerController playerMovement;
+    private PlayerController playerController;
     private PlayerHealth playerHealth;
+    private PlayerCollector playerCollector;
 
     private Vector3 initialPosition;
     private Vector3 checkpointPosition;
-
     private bool isRespawning;
 
-    void Start()
+    private void Start()
     {
         rb = GetComponent<Rigidbody>();
-        playerMovement = GetComponent<PlayerController>();
+        playerController = GetComponent<PlayerController>();
         playerHealth = GetComponent<PlayerHealth>();
+        playerCollector = GetComponent<PlayerCollector>();
 
         initialPosition = transform.position;
         checkpointPosition = initialPosition;
+
+        // Загружаем сохранённую контрольную точку
+        SaveData data = SaveSystem.LoadGame();
+
+        if (data != null)
+        {
+            checkpointPosition = data.checkpointPosition;
+
+            rb.position = checkpointPosition;
+            transform.position = checkpointPosition;
+
+            Physics.SyncTransforms();
+
+            Debug.Log("Загружена контрольная точка: " + checkpointPosition);
+        }
     }
 
     public void SetCheckpoint(Vector3 newPosition)
     {
         checkpointPosition = newPosition;
 
-        Debug.Log("Контрольная точка активирована!");
+        SaveData data = new SaveData
+        {
+            checkpointPosition = checkpointPosition,
+            health = playerHealth.CurrentHealth,
+            lives = playerHealth.CurrentLives,
+            starCount = playerCollector.starCount,
+            totalStarsCollected = playerCollector.totalStarsCollected
+        };
+
+        SaveSystem.SaveGame(data);
+
+        Debug.Log("Контрольная точка активирована и сохранена!");
     }
 
     public void Respawn()
     {
-        if (isRespawning)
-            return;
+        if (isRespawning) return;
 
         StartCoroutine(RespawnRoutine());
     }
@@ -43,15 +69,13 @@ public class RespawnManager : MonoBehaviour
     private IEnumerator RespawnRoutine()
     {
         isRespawning = true;
-
-        playerMovement.enabled = false;
+        playerController.enabled = false;
 
         rb.linearVelocity = Vector3.zero;
         rb.angularVelocity = Vector3.zero;
         rb.isKinematic = true;
 
         Debug.Log("Возрождение через " + respawnDelay + " сек.");
-
         yield return new WaitForSeconds(respawnDelay);
 
         rb.position = checkpointPosition;
@@ -64,9 +88,7 @@ public class RespawnManager : MonoBehaviour
         Physics.SyncTransforms();
 
         playerHealth.RestoreHealth();
-
-        playerMovement.enabled = true;
-
+        playerController.enabled = true;
         isRespawning = false;
 
         Debug.Log("Игрок возродился!");

@@ -5,6 +5,7 @@ public class FallingRock : MonoBehaviour
     [Header("Settings")]
     [SerializeField] private float fallDelay = 0.5f;
     [SerializeField] private float resetDelay = 3f;
+    [SerializeField] private int damage = 1;
 
     private Rigidbody rb;
     private Vector3 startPosition;
@@ -44,7 +45,7 @@ public class FallingRock : MonoBehaviour
 
         if (health != null)
         {
-            health.TakeDamage(1);
+            health.TakeDamage(damage, transform);
         }
 
         hasLanded = true;

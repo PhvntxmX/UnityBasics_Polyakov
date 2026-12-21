@@ -1,19 +1,26 @@
 using UnityEngine;
+using UnityEngine.PlayerLoop;
 
 public class PressurePlate : MonoBehaviour
 {
     [Header("Door")]
     [SerializeField] private DoorController door;
+    private int occupants = 0;
 
-    private void OnTriggerStay(Collider other)
+    private void OnTriggerEnter(Collider other)
     {
-        door.SetOpen(true);
-        Debug.Log("Плита активирована!");
+        occupants++;
+        UpdatePlate();
     }
 
     private void OnTriggerExit(Collider other)
     {
-        door.SetOpen(false);
-        Debug.Log("Плита деактивирована!");
+        occupants--;
+        UpdatePlate();
+    }
+
+    private void UpdatePlate()
+    {
+        door.SetOpen(occupants > 0);
     }
 }

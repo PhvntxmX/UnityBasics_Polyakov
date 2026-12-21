@@ -158,7 +158,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4ce9eccce6905d0a8db5b9e30000c83, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrapDamage
-  damage: 1
+  damage: 2
 --- !u!114 &2539511215126772756
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -173,7 +173,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LaserTrap
   laserBeam: {fileID: 8490513201337673738}
   warningDuration: 1
-  activeDuration: 2
+  activeDuration: 4
   inactiveDuration: 2
   warningColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   activeColor: {r: 1, g: 0, b: 0, a: 1}

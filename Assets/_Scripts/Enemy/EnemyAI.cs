@@ -13,6 +13,7 @@ public class EnemyAI : MonoBehaviour
     [SerializeField] private float chaseSpeed = 3.5f;
 
     [Header("Attack")]
+    [SerializeField] private int damage = 1;
     [SerializeField] private float attackRange = 1.2f;
     [SerializeField] private float attackCooldown = 1.5f;
 
@@ -103,7 +104,7 @@ public class EnemyAI : MonoBehaviour
 
         if (health != null)
         {
-            health.TakeDamage(1);
+            health.TakeDamage(damage, transform);
         }
     }
 }

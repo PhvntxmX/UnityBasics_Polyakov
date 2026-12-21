@@ -7,6 +7,7 @@ public class PlayerHealth : MonoBehaviour
     [Header("Health")]
     [SerializeField] private int maxHealth = 3;
     [SerializeField] private Slider healthSlider;
+    [SerializeField] private TMP_Text restoreHealthText;
 
     [Header("Lives")]
     [SerializeField] private int maxLives = 3;
@@ -14,6 +15,10 @@ public class PlayerHealth : MonoBehaviour
 
     [Header("Damage")]
     [SerializeField] private float invulnerabilityTime = 1f;
+
+    [Header("Knockback")]
+    [SerializeField] private float knockbackForce = 6f;
+    [SerializeField] private float knockbackUpForce = 3f;
 
     private int currentHealth;
     private int currentLives;
@@ -27,13 +32,24 @@ public class PlayerHealth : MonoBehaviour
 
     private void Start()
     {
-        currentHealth = maxHealth;
-        currentLives = maxLives;
-        UpdateHealthUI();
+        SaveData data = SaveSystem.LoadGame();
+
+        if (data != null)
+        {
+            currentHealth = Mathf.Clamp(data.health, 1, maxHealth);
+            currentLives = Mathf.Clamp(data.lives, 1, maxLives);
+        }
+        else
+        {
+            currentHealth = maxHealth;
+            currentLives = maxLives;
+        }
+
         UpdateLivesUI();
+        UpdateHealthUI();
     }
 
-    public void TakeDamage(int damage)
+    public void TakeDamage(int damage, Transform attacker = null)
     {
         if (damage <= 0 || currentHealth <= 0 || isDead)
             return;
@@ -49,9 +65,48 @@ public class PlayerHealth : MonoBehaviour
 
         Debug.Log("Получен урон! Здоровье: " + currentHealth);
 
+        if (currentHealth > 0)
+            ApplyKnockback(attacker);
+
         if (currentHealth <= 0)
             Die();
-       
+    }
+
+    private void ApplyKnockback(Transform attacker)
+    {
+        Rigidbody rb = GetComponent<Rigidbody>();
+
+        if (rb == null || rb.isKinematic)
+            return;
+
+        Vector3 direction;
+
+        if (attacker != null)
+        {
+            direction = transform.position - attacker.position;
+            direction.y = 0f;
+            direction.z = 0f;
+        }
+        else
+        {
+            direction = rb.linearVelocity.x >= 0f
+                ? Vector3.left
+                : Vector3.right;
+        }
+        
+        direction.Normalize();
+
+        rb.linearVelocity = new Vector3(
+            0f,
+            rb.linearVelocity.y,
+            0f
+        );
+
+        Vector3 force =
+            direction * knockbackForce +
+            Vector3.up * knockbackUpForce;
+
+        rb.AddForce(force, ForceMode.Impulse);
     }
 
     private void UpdateHealthUI()
@@ -60,6 +115,14 @@ public class PlayerHealth : MonoBehaviour
         {
             healthSlider.maxValue = maxHealth;
             healthSlider.value = currentHealth;
+        }
+
+        if (restoreHealthText != null)
+        {
+            if (currentHealth > 0 && currentHealth != maxHealth)
+                restoreHealthText.text = "H - лечение (стоимость: 3)";
+            else
+                restoreHealthText.text = "";
         }
     }
 
@@ -82,15 +145,17 @@ public class PlayerHealth : MonoBehaviour
             if (respawn != null)
                 respawn.Respawn();
             else
-                Debug.LogError("На Player отсутствует RespawnManager!");
+                Debug.LogError("Player не имеет RespawnManager");
         }
         else
         {
             PlayerController controller = GetComponent<PlayerController>();
+
             if (controller != null)
                 controller.enabled = false;
 
             Rigidbody rb = GetComponent<Rigidbody>();
+
             if (rb != null)
             {
                 rb.linearVelocity = Vector3.zero;

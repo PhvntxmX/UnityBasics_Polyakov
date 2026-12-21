@@ -34,6 +34,7 @@ public class GameManager : MonoBehaviour
 
         if (gameOverPanel != null)
             gameOverPanel.SetActive(true);
+            Cursor.visible = true;
 
         Time.timeScale = 0f;
         Debug.Log("GAME OVER");
@@ -42,6 +43,7 @@ public class GameManager : MonoBehaviour
     public void RestartLevel()
     {
         Time.timeScale = 1f;
+        SaveSystem.DeleteSave();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
@@ -51,6 +53,7 @@ public class GameManager : MonoBehaviour
 
         if (levelCompletePanel != null)
             levelCompletePanel.SetActive(true);
+            Cursor.visible = true;
 
         Time.timeScale = 0f;
         Debug.Log("LEVEL COMPLETE");

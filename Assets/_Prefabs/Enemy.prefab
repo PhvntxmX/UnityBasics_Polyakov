@@ -188,12 +188,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
   pointA: {fileID: 1198929939745999906}
   pointB: {fileID: 3153912436431564512}
-  patrolSpeed: 2
+  patrolSpeed: 1.5
   player: {fileID: 0}
-  detectionRange: 3
+  detectionRange: 4
   chaseSpeed: 2.5
-  attackRange: 1.2
-  attackCooldown: 1.5
+  damage: 1
+  attackRange: 1.5
+  attackCooldown: 2
 --- !u!1 &7157635944511294113
 GameObject:
   m_ObjectHideFlags: 0
@@ -268,6 +269,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 2430162321857924383}
     m_Modifications:
     - target: {fileID: 186826136172472897, guid: 874cc7f9e08bef828a9f0e4872cdebfa, type: 3}
+      propertyPath: damage
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 186826136172472897, guid: 874cc7f9e08bef828a9f0e4872cdebfa, type: 3}
       propertyPath: pointA
       value: 
       objectReference: {fileID: 1198929939745999906}
@@ -281,11 +286,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 186826136172472897, guid: 874cc7f9e08bef828a9f0e4872cdebfa, type: 3}
       propertyPath: attackRange
-      value: 1.2
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 186826136172472897, guid: 874cc7f9e08bef828a9f0e4872cdebfa, type: 3}
+      propertyPath: patrolSpeed
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 186826136172472897, guid: 874cc7f9e08bef828a9f0e4872cdebfa, type: 3}
+      propertyPath: attackCooldown
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 186826136172472897, guid: 874cc7f9e08bef828a9f0e4872cdebfa, type: 3}
       propertyPath: detectionRange
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 1438366667567676988, guid: 874cc7f9e08bef828a9f0e4872cdebfa, type: 3}
       propertyPath: m_Name
